@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ShoppingCart, Search, Filter, Star, ChevronRight, X, Phone, Mail, User, Send, CheckCircle, Heart, Eye } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useAuth } from "../context/AuthContext";
+import { API_BASE } from "../config";
 
 interface Product {
   id: number;
@@ -30,7 +31,7 @@ export default function Shop({ onOpenAuth }: ShopProps) {
   const [showToast, setShowToast] = useState(false);
 
   useEffect(() => {
-    fetch("/api/products")
+    fetch(`${API_BASE}/api/products`)
       .then(res => res.json())
       .then(data => {
         setProducts(data);

@@ -1,0 +1,1 @@
+export const API_BASE = "https://vlog-website-mz0y.onrender.com";
